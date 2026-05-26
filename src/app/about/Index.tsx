@@ -5,6 +5,7 @@ import Apps from "./Apps";
 import Games from "./Games";
 import { AboutSection } from "./AboutSection";
 import BlogPreview from "../blog/BlogPreview";
+import { howToBuildAppsWithParallelAgents } from "../blog/content/how-to-build-apps-with-parallel-agents";
 
 export default function About() {
   return (
@@ -18,10 +19,10 @@ export default function About() {
             Blog
           </h2>
           <BlogPreview
-            title="How to Build Apps with Parallel Agents"
-            description="Building products alongside a full-time job is one of the most asymmetric bets you can make. Learn how to build in parallel, keep multiple streams moving, and create momentum that survives real life."
-            slug="how-to-build-apps-with-parallel-agents"
-            date="January 2025"
+            title={howToBuildAppsWithParallelAgents.previewTitle}
+            description={howToBuildAppsWithParallelAgents.previewDescription}
+            slug={howToBuildAppsWithParallelAgents.slug}
+            date={howToBuildAppsWithParallelAgents.date}
           />
         </section>
         <Projects limit={3} />
