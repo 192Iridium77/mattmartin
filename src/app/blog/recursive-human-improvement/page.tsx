@@ -91,23 +91,25 @@ export default function RecursiveHumanImprovementPage() {
         coverImageAlt={recursiveHumanImprovement.imageAlt}
       >
       <BlogSection title="Silicon Valley - the uploader death cult">
-        <p>
-          Silicon Valley seems to have settled on a future: build machines that
-          improve themselves until they surpass us. Then what? We upload
-          ourselves, merge with them, become their pets, or accept that humanity
-          was simply a stepping stone towards something greater.
-        </p>
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+          <p className="leading-relaxed md:min-w-0 md:flex-1">
+            Silicon Valley seems to have settled on a future: build machines that
+            improve themselves until they surpass us. Then what? We upload
+            ourselves, merge with them, become their pets, or accept that humanity
+            was simply a stepping stone towards something greater.
+          </p>
 
-        <figure className="mx-auto my-8 w-[72%] max-w-lg">
-          <Image
-            src={recursiveHumanImprovement.uploaderImage}
-            alt={recursiveHumanImprovement.uploaderImageAlt}
-            width={1376}
-            height={768}
-            className="h-auto w-full border border-ochre/25"
-            sizes="(min-width: 768px) 32rem, 72vw"
-          />
-        </figure>
+          <figure className="w-full shrink-0 md:w-[44%] md:max-w-sm">
+            <Image
+              src={recursiveHumanImprovement.uploaderImage}
+              alt={recursiveHumanImprovement.uploaderImageAlt}
+              width={1376}
+              height={768}
+              className="h-auto w-full border border-ochre/25"
+              sizes="(min-width: 768px) 24rem, 100vw"
+            />
+          </figure>
+        </div>
 
         <p>
           I think this is fundamentally backwards. It&apos;s an anti-human vision
