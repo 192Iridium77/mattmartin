@@ -1,0 +1,7 @@
+.env
+.env.*
+drafts
+.playwright-cli
+.playwright-mcp
+live-essay-check.png
+package-lock.json

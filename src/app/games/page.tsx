@@ -1,4 +1,5 @@
 import Games from "../about/Games";
+import PageFrame from "../components/PageFrame";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,9 +9,8 @@ export const metadata: Metadata = {
 
 export default function GamesPage() {
   return (
-    <div className="container pt-14 md:pt-22">
+    <PageFrame fluid>
       <Games />
-    </div>
+    </PageFrame>
   );
 }
-

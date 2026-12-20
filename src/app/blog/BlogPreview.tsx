@@ -17,21 +17,21 @@ export default function BlogPreview({
   return (
     <Link
       href={`/blog/${slug}`}
-      className="block group hover:opacity-80 transition-opacity"
+      className="group block transition-opacity hover:opacity-90"
     >
-      <article className="border-b border-gray-200 dark:border-gray-700 pb-6 mb-6">
-        <h2 className="text-2xl md:text-3xl font-bold mb-3 text-gray-900 dark:text-gray-100">
+      <article className="mb-20 border-b border-ochre/20 pb-20 text-center md:mb-28 md:pb-28">
+        <h2 className="mb-3 font-display text-2xl font-semibold text-parchment transition group-hover:text-ochre md:text-3xl">
           {title}
         </h2>
         {date && (
-          <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+          <p className="mb-3 text-sm uppercase tracking-wider text-ochre/80">
             {date}
           </p>
         )}
-        <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-3">
+        <p className="mb-4 text-xs leading-snug text-[#d8d0bf] md:text-sm">
           {description}
         </p>
-        <span className="text-base text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 transition-colors">
+        <span className="text-sm uppercase tracking-wider text-crimson-bright transition group-hover:text-ochre">
           Read more →
         </span>
       </article>

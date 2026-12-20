@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { Button } from "../components/Button";
+import SectionHeading, { ViewMoreLink } from "../components/SectionHeading";
 
 const CompanyCard = ({
   href,
@@ -8,32 +9,48 @@ const CompanyCard = ({
   imageUrl,
   title,
   description,
+  compact = false,
 }: {
   href: string;
   alt: string;
   imageUrl: string;
   title: string;
   description?: string;
+  compact?: boolean;
 }) => {
   return (
-    <div className="block mt-8 relative group w-full">
-      <h3 className="text-lg font-semibold mb-2 text-left p-4">{title}</h3>
-      <div className="relative rounded-md border border-gray-200 shadow-lg overflow-hidden w-full">
+    <div className="group relative block w-full">
+      <h3
+        className={`mb-2 px-1 text-center font-display font-semibold text-parchment ${
+          compact ? "text-base md:text-lg" : "mb-3 text-2xl"
+        }`}
+      >
+        {title}
+      </h3>
+      <div className="media-frame relative w-full overflow-hidden border border-ochre/25 transition group-hover:border-ochre/55">
         <div className="relative w-full" style={{ aspectRatio: "16/9" }}>
           <Image
             src={imageUrl}
             alt={alt}
             fill
-            className="rounded-md object-cover w-full"
-            sizes="(max-width: 768px) 100vw, 50vw"
+            className="w-full object-cover object-top"
+            sizes={
+              compact
+                ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                : "(max-width: 768px) 100vw, (max-width: 1280px) 64rem, 72rem"
+            }
           />
         </div>
-        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center bg-steel-deep/10 transition-all duration-300 group-hover:bg-steel-deep/55">
           <Button href={href}>View</Button>
         </div>
       </div>
       {description && (
-        <p className="text-sm text-gray-600 mt-4 px-4 min-h-[100px]">
+        <p
+          className={`mt-3 px-1 text-center leading-snug text-[#d8d0bf] ${
+            compact ? "text-[11px] md:text-xs" : "mt-4 text-xs md:text-sm"
+          }`}
+        >
           {description}
         </p>
       )}
@@ -41,22 +58,43 @@ const CompanyCard = ({
   );
 };
 
-const Apps = () => {
+const apps = [
+  {
+    href: "https://realms.aethercraft.online/",
+    imageUrl: "/images/aethercraft-realms.png",
+    alt: "Aether Realms",
+    title: "Aether Realms",
+    description: "BYO-realm TTRPG with live sheets and campaigns.",
+  },
+  {
+    href: "https://www.selfpsy.com/",
+    imageUrl: "/images/selfpsy.png",
+    alt: "Selfpsy",
+    title: "Selfpsy",
+    description: "Big Five assessments and an AI growth journal.",
+  },
+];
+
+const Apps = ({ limit }: { limit?: number }) => {
+  const items = limit ? apps.slice(0, limit) : apps;
+  const compact = !limit;
+  const showViewMore = Boolean(limit && apps.length > limit);
+
   return (
-    <div id="apps" className="py-8">
-      <h2 className="text-xl flex justify-center">Apps</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-        <CompanyCard
-          href="https://www.selfpsy.com/"
-          imageUrl="/images/selfpsy.png"
-          alt="Selfpsy"
-          title="Selfpsy"
-          description="Selfpsy is a Big Five personality assessment suite that helps you understand and develop your psychological traits with a gamified AI journal that tracks your growth, emotional states and provides deep psychological insights into your unconscious mind."
-        ></CompanyCard>
+    <div id="apps" className={compact ? "page-section" : "site-section"}>
+      <SectionHeading section="apps" viewMore={showViewMore} />
+      <div className={`section-body ${compact ? "media-grid" : "card-stack"}`}>
+        {items.map((app) => (
+          <CompanyCard key={app.href} {...app} compact={compact} />
+        ))}
       </div>
+      {showViewMore && (
+        <div className="mt-8 flex justify-center md:hidden">
+          <ViewMoreLink section="apps" />
+        </div>
+      )}
     </div>
   );
 };
 
 export default Apps;
-

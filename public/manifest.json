@@ -1,15 +1,21 @@
 {
-  "short_name": "Alchemy",
-  "name": "Alchemy Tech",
+  "short_name": "Matt Martin",
+  "name": "Matt Martin",
   "icons": [
     {
       "src": "favicon.ico",
       "sizes": "64x64 32x32 24x24 16x16",
       "type": "image/x-icon"
+    },
+    {
+      "src": "images/mattmartinlogo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#1a2430",
+  "background_color": "#2f4154"
 }

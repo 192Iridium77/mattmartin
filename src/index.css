@@ -2,29 +2,333 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --steel: #2f4154;
+  --steel-deep: #1a2430;
+  --armor: #3d556b;
+  --crimson: #9e1f24;
+  --crimson-bright: #c42b32;
+  --ochre: #c9a66b;
+  --ochre-soft: #e3c08d;
+  --parchment: #ebe4d6;
+  --ink: #121820;
+  --haze: rgba(201, 166, 107, 0.12);
+  --font-display: var(--font-spectral), "Spectral", serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  font-family: "EBGaramond", "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  min-height: 100vh;
+  color: var(--parchment);
+  background-color: var(--steel);
+  background-image:
+    radial-gradient(ellipse 120% 80% at 70% 10%, rgba(201, 166, 107, 0.14), transparent 55%),
+    radial-gradient(ellipse 90% 60% at 10% 90%, rgba(158, 31, 36, 0.18), transparent 50%),
+    linear-gradient(165deg, #243646 0%, var(--steel) 42%, #263849 100%);
+  background-attachment: fixed;
+  font-family: var(--font-sora), "Sora", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display), serif;
+  letter-spacing: 0.01em;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
-  @apply text-gray-900;
+  color: var(--ochre-soft);
 }
 
 p {
-  @apply py-2;
-  @apply text-base;
+  @apply py-2 text-base;
+  line-height: 1.7;
+}
+
+.site-section {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+@media (min-width: 768px) {
+  .site-section {
+    padding-top: 10rem;
+    padding-bottom: 10rem;
+  }
+}
+
+/* Modest spacing for dedicated child pages */
+.page-section {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .page-section {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+}
+
+.section-body {
+  margin-top: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section-body {
+    margin-top: 5.5rem;
+  }
+}
+
+.page-section .section-body {
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .page-section .section-body {
+    margin-top: 2.25rem;
+  }
 }
 
 ul li {
   list-style-type: disc;
+}
+
+@keyframes seal-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.03) rotate(1.5deg);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes art-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-seal {
+  animation: seal-breathe 12s ease-in-out infinite;
+}
+
+.animate-hero-rise {
+  animation: hero-rise 0.9s ease-out both;
+}
+
+.animate-art-settle {
+  animation: art-settle 1.4s ease-out both;
+}
+
+.section-rule {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+
+.section-rule::before,
+.section-rule::after {
+  display: none;
+}
+
+.card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7rem;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .card-stack {
+    gap: 10rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .card-stack {
+    gap: 12rem;
+  }
+}
+
+.card-stack > * {
+  padding-block: 1rem;
+}
+
+@media (min-width: 768px) {
+  .card-stack > * {
+    padding-block: 1.5rem;
+  }
+}
+
+/* Compact listing grid for child pages */
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem 1.25rem;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .media-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .media-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3.5rem 1.75rem;
+  }
+}
+
+/* Shared engraved-frame inset (content panel + footer) */
+:root {
+  --frame-inset-y: 1rem;
+  --frame-inset-x: 0.85rem;
+  --frame-border: 1px solid rgba(201, 166, 107, 0.16);
+  --frame-fill: #16202b;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --frame-inset-y: 1.25rem;
+    --frame-inset-x: clamp(1rem, 3vw, 2rem);
+  }
+}
+
+/* Engraved panel content background (FMA-inspired) */
+.content-bg-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.content-bg-panel {
+  background: var(--frame-fill);
+}
+
+.content-bg-panel .content-bg-layer {
+  margin: var(--frame-inset-y) var(--frame-inset-x);
+  /* Flush bottom into the footer frame */
+  margin-bottom: 0;
+  border: var(--frame-border);
+  border-bottom: none;
+  box-shadow: none;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(201, 166, 107, 0.1), transparent 55%),
+    linear-gradient(180deg, rgba(36, 50, 64, 0.9), rgba(22, 32, 43, 0.95));
+}
+
+/* Keep page content inset inside the engraved border */
+.content-bg-panel .content-bg-inner {
+  padding: 2rem 1.85rem;
+  padding-bottom: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .content-bg-panel .content-bg-inner {
+    padding: 3rem clamp(2.75rem, 5vw, 4.5rem);
+    padding-bottom: 3.5rem;
+  }
+}
+
+.site-frame {
+  margin-left: var(--frame-inset-x);
+  margin-right: var(--frame-inset-x);
+  margin-bottom: var(--frame-inset-y);
+  border: var(--frame-border);
+  background: var(--frame-fill);
+}
+
+.media-frame {
+  background: rgba(26, 36, 48, 0.72);
+  border-color: rgba(201, 166, 107, 0.35);
+  box-shadow:
+    0 1px 0 rgba(235, 228, 214, 0.04),
+    0 18px 40px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.group:hover > .media-frame {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+}
+
+.animate-seal {
+  animation-duration: 18s;
+}
+
+a,
+button {
+  transition-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover > .media-frame {
+    transform: none;
+  }
+
+  .animate-seal,
+  .animate-hero-rise,
+  .animate-art-settle {
+    animation: none !important;
+  }
 }

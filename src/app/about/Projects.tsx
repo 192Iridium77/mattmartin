@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { Button } from "../components/Button";
+import SectionHeading, { ViewMoreLink } from "../components/SectionHeading";
 
 const ProjectCard = ({
   href,
@@ -8,71 +9,48 @@ const ProjectCard = ({
   imageUrl,
   title,
   description,
+  compact = false,
 }: {
   href: string;
   alt: string;
   imageUrl: string;
   title: string;
   description?: string;
+  compact?: boolean;
 }) => {
   return (
-    <div className="block mt-8 relative group w-full">
-      <h3 className="text-lg font-semibold mb-2 text-left p-4">{title}</h3>
-      <div className="relative rounded-md border border-gray-200 shadow-lg overflow-hidden w-full">
+    <div className="group relative block w-full">
+      <h3
+        className={`mb-2 px-1 text-center font-display font-semibold text-parchment ${
+          compact ? "text-base md:text-lg" : "mb-3 text-2xl"
+        }`}
+      >
+        {title}
+      </h3>
+      <div className="media-frame relative w-full overflow-hidden border border-ochre/25 transition group-hover:border-ochre/55">
         <div className="relative w-full" style={{ aspectRatio: "16/9" }}>
           <Image
             src={imageUrl}
             alt={alt}
             fill
-            className="rounded-md object-cover w-full"
-            sizes="(max-width: 768px) 100vw, 50vw"
+            className="w-full object-cover object-top"
+            sizes={
+              compact
+                ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                : "(max-width: 768px) 100vw, (max-width: 1280px) 64rem, 72rem"
+            }
           />
         </div>
-        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center bg-steel-deep/10 transition-all duration-300 group-hover:bg-steel-deep/55">
           <Button href={href}>View</Button>
         </div>
       </div>
       {description && (
-        <p className="text-sm text-gray-600 mt-4 px-4 min-h-[100px]">
-          {description}
-        </p>
-      )}
-    </div>
-  );
-};
-
-const OtherProjectCard = ({
-  href,
-  alt,
-  imageUrl,
-  title,
-  description,
-}: {
-  href: string;
-  alt: string;
-  imageUrl: string;
-  title: string;
-  description?: string;
-}) => {
-  return (
-    <div className="block relative group w-full">
-      <h3 className="text-lg font-semibold mb-2 text-left p-4">{title}</h3>
-      <div className="relative rounded-md border border-gray-200 shadow-lg overflow-hidden w-full">
-        <div className="relative w-full" style={{ aspectRatio: "9/20" }}>
-          <Image
-            src={imageUrl}
-            alt={alt}
-            fill
-            className="rounded-md object-contain w-full"
-            sizes="(max-width: 768px) 100vw, 33vw"
-          />
-        </div>
-        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
-          <Button href={href}>View</Button>
-        </div>
-      </div>
-      {description && (
-        <p className="text-sm text-gray-600 mt-4 px-4 min-h-[100px]">
+        <p
+          className={`mt-3 px-1 text-center leading-snug text-[#d8d0bf] ${
+            compact ? "text-[11px] md:text-xs" : "mt-4 text-xs md:text-sm"
+          }`}
+        >
           {description}
         </p>
       )}
@@ -81,14 +59,25 @@ const OtherProjectCard = ({
 };
 
 const Projects = ({ limit }: { limit?: number }) => {
+  const compact = !limit;
   const projects = [
+    <ProjectCard
+      key="agend"
+      href="https://www.agend.com.au/"
+      imageUrl="/images/agend.png"
+      alt="Agend"
+      title="Agend"
+      description="Head of Engineering, Adelaide memberships."
+      compact={compact}
+    />,
     <ProjectCard
       key="leonardo"
       href="https://leonardo.ai/"
       imageUrl="/images/leonardoai.png"
       alt="Leonardo AI"
       title="Canva | Leonardo.Ai"
-      description="Senior Frontend Software Engineer (2024) before the Canva acquisition. Worked on UI performance for image feeds, Blueprints, and optimizing GraphQL caching."
+      description="Senior Frontend before the Canva acquisition."
+      compact={compact}
     />,
     <ProjectCard
       key="hireup"
@@ -96,7 +85,8 @@ const Projects = ({ limit }: { limit?: number }) => {
       imageUrl="/images/hireup.png"
       alt="Hireup"
       title="Hireup"
-      description="Senior Fullstack Engineer (2023). Upgraded tooling, reduced build time by 3x by fixing a styling bottleneck, fixed a pre-rendering related password vulnerability, and built features with high accessibility requirements."
+      description="Senior Fullstack, performance, a11y, security."
+      compact={compact}
     />,
     <ProjectCard
       key="honeywell"
@@ -104,7 +94,8 @@ const Projects = ({ limit }: { limit?: number }) => {
       imageUrl="/images/honeywell.jpg"
       alt="Honeywell"
       title="Honeywell | Sine"
-      description="Worked on large third-party integrations with thousands of Honeywell Global subsidiaries (2021). Created a GraphQL wrapper over microservices and built a scheduling app for 16k Bangalore office workers during the COVID-19 pandemic."
+      description="GraphQL across Honeywell Global subsidiaries."
+      compact={compact}
     />,
     <ProjectCard
       key="novasystems"
@@ -112,80 +103,88 @@ const Projects = ({ limit }: { limit?: number }) => {
       imageUrl="/images/novasystems.webp"
       alt="Nova Systems"
       title="Nova Systems"
+      compact={compact}
     />,
-    <OtherProjectCard
+    <ProjectCard
       key="sahmri"
       href="https://sahmri.org.au/"
-      imageUrl="/images/sahmri.webp"
+      imageUrl="/images/sahmri.png"
       alt="SAHMRI"
       title="SAHMRI"
+      compact={compact}
     />,
-    <OtherProjectCard
+    <ProjectCard
       key="navalgroup"
       href="https://www.naval-group.com/en/worldwide-presence#p-432-australia"
-      imageUrl="/images/navalgroup.webp"
+      imageUrl="/images/navalgroup.png"
       alt="Naval Group"
       title="Naval Group"
+      compact={compact}
     />,
-    <OtherProjectCard
+    <ProjectCard
       key="adelaidehills"
       href="https://www.visitadelaidehills.com.au/"
-      imageUrl="/images/AdelaideHills.webp"
+      imageUrl="/images/AdelaideHills.png"
       alt="visit adelaide hills"
       title="Adelaide Hills"
+      compact={compact}
     />,
-    <OtherProjectCard
-      key="sited"
-      href="https://www.buildsited.com/"
-      imageUrl="/images/sited.webp"
-      alt="Sited"
-      title="Sited"
-    />,
-    <OtherProjectCard
+    <ProjectCard
       key="hendercare"
       href="https://www.hendercare.com.au/"
-      imageUrl="/images/hendercare.webp"
+      imageUrl="/images/hendercare.png"
       alt="Hendercare"
       title="Hendercare"
+      compact={compact}
     />,
-    <OtherProjectCard
+    <ProjectCard
       key="sam"
       href="https://www.samuseum.sa.gov.au/"
-      imageUrl="/images/SAM.webp"
+      imageUrl="/images/SAM.png"
       alt="SA Museum"
       title="SA Museum"
+      compact={compact}
     />,
-    <OtherProjectCard
+    <ProjectCard
       key="barossa"
       href="https://www.barossa.com/"
-      imageUrl="/images/Barossa.webp"
+      imageUrl="/images/Barossa.png"
       alt="Barossa"
       title="Barossa"
+      compact={compact}
     />,
-    <OtherProjectCard
+    <ProjectCard
       key="uc"
       href="https://www.unitingcommunities.org/"
-      imageUrl="/images/UC.webp"
+      imageUrl="/images/UC.png"
       alt="Uniting Communities"
       title="Uniting Communities"
+      compact={compact}
     />,
-    <OtherProjectCard
+    <ProjectCard
       key="bloom"
       href="https://bloombarflowers.com/"
-      imageUrl="/images/bloom.webp"
+      imageUrl="/images/bloom.png"
       alt="Bloombar Flowers"
       title="Bloombar Flowers"
+      compact={compact}
     />,
   ];
 
   const displayedProjects = limit ? projects.slice(0, limit) : projects;
+  const showViewMore = Boolean(limit && projects.length > limit);
 
   return (
-    <div id="projects" className="py-8">
-      <h2 className="text-xl flex justify-center">Projects</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+    <div id="projects" className={compact ? "page-section" : "site-section"}>
+      <SectionHeading section="projects" viewMore={showViewMore} />
+      <div className={`section-body ${compact ? "media-grid" : "card-stack"}`}>
         {displayedProjects}
       </div>
+      {showViewMore && (
+        <div className="mt-8 flex justify-center md:hidden">
+          <ViewMoreLink section="projects" />
+        </div>
+      )}
     </div>
   );
 };

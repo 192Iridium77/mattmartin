@@ -112,25 +112,43 @@ module.exports = {
           return `rgba(0,0,0,0.1)`;
         },
         gray: {
-          100: "#eeeeee",
-          200: "#DBDBDB",
-          400: "#cbd5e0",
-          600: "#707070",
-          700: "#383838",
-          800: "#c3c3c3",
-          900: "#101010",
+          100: "#ebe4d6",
+          200: "#5a6d7f",
+          400: "#8a97a6",
+          600: "#a8b0ba",
+          700: "#c9c0ae",
+          800: "#1a2430",
+          900: "#ebe4d6",
         },
         links: {
-          100: "#B8B6B6",
-          500: "#E3E3E3",
+          100: "#c9a66b",
+          500: "#e3c08d",
         },
         error: {
-          200: "#E12127",
+          200: "#c42b32",
         },
         primary: {
-          100: "#e87694",
-          200: "#AD1C42",
+          100: "#c42b32",
+          200: "#9e1f24",
         },
+        steel: {
+          DEFAULT: "#2f4154",
+          deep: "#1a2430",
+          armor: "#3d556b",
+        },
+        crimson: {
+          DEFAULT: "#9e1f24",
+          bright: "#c42b32",
+        },
+        ochre: {
+          DEFAULT: "#c9a66b",
+          soft: "#e3c08d",
+        },
+        parchment: "#ebe4d6",
+      },
+      fontFamily: {
+        display: ["var(--font-display)", "serif"],
+        sans: ["var(--font-sora)", "Sora", "sans-serif"],
       },
       fontWeight: {
         book: 400,

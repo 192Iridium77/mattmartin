@@ -2,30 +2,14 @@
 
 import React, { useState } from "react";
 import Card from "./Card";
-import { Button } from "alchemy-tech-ui";
-import styled from "styled-components";
 import { sortBy } from "lodash";
 
-interface TagProps {
-  active: boolean;
-}
-
-const Tag = styled(Button)<TagProps>`
-  border-radius: 8px;
-  padding: 4px 8px;
-  margin-right: 1rem;
-  ${({ active }) => {
-    return active
-      ? `
-      background-color: black; 
-      color: white;
-      :hover {
-        background-color: #252525;
-      }
-    `
-      : "";
-  }}
-`;
+const filters = [
+  { id: "wealth", label: "Wealth" },
+  { id: "growth", label: "Growth" },
+  { id: "business", label: "Business" },
+  { id: "health", label: "Health" },
+] as const;
 
 export const BooksList = () => {
   const [selectedFilter, setSelectedFilter] = useState("");
@@ -251,59 +235,40 @@ export const BooksList = () => {
   ];
 
   const filtered = selectedFilter
-    ? books.filter((book) => {
-        return book.tag === selectedFilter;
-      })
+    ? books.filter((book) => book.tag === selectedFilter)
     : sortBy(books, "title");
 
-  const toggleFilter = (tag: React.SetStateAction<string>) => {
-    if (selectedFilter === tag) {
-      setSelectedFilter("");
-    } else {
-      setSelectedFilter(tag);
-    }
+  const toggleFilter = (tag: string) => {
+    setSelectedFilter((current) => (current === tag ? "" : tag));
   };
 
   return (
-    <div className="container">
-      <div className="flex justify-center mt-8">
-        <Tag
-          onClick={() => toggleFilter("wealth")}
-          active={selectedFilter === "wealth"}
-        >
-          Wealth
-        </Tag>
-        <Tag
-          onClick={() => toggleFilter("growth")}
-          active={selectedFilter === "growth"}
-        >
-          Growth
-        </Tag>
-        <Tag
-          onClick={() => toggleFilter("business")}
-          active={selectedFilter === "business"}
-        >
-          Business
-        </Tag>
-        <Tag
-          onClick={() => toggleFilter("health")}
-          active={selectedFilter === "health"}
-        >
-          Health
-        </Tag>
-        {/* <Tag text="Performance"></Tag>
-        <Tag text="Culture"></Tag>
-        <Tag text="Leadership"></Tag>
-        <Tag text="History"></Tag> */}
-      </div>
-      <div className="flex flex-wrap mt-8">
-        {filtered.map((book) => {
+    <div>
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-b border-ochre/20 pb-6">
+        {filters.map(({ id, label }) => {
+          const active = selectedFilter === id;
           return (
-            <div className="w-6/12 md:w-3/12">
-              <Card book={book} />
-            </div>
+            <button
+              key={id}
+              type="button"
+              onClick={() => toggleFilter(id)}
+              className={`relative pb-1 text-xs uppercase tracking-[0.16em] transition ${
+                active
+                  ? "text-ochre after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-ochre"
+                  : "text-parchment/55 hover:text-ochre"
+              }`}
+            >
+              {label}
+            </button>
           );
         })}
+      </div>
+      <div className="mt-10 flex flex-wrap">
+        {filtered.map((book) => (
+          <div key={book.title} className="w-6/12 md:w-3/12">
+            <Card book={book} />
+          </div>
+        ))}
       </div>
     </div>
   );
