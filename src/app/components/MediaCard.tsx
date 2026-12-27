@@ -4,7 +4,7 @@ import { Button } from "./Button";
 import FrozenSitePreview from "./FrozenSitePreview";
 
 export type MediaCardProps = {
-  href: string;
+  href?: string;
   alt: string;
   imageUrl: string;
   title: string;
@@ -12,6 +12,7 @@ export type MediaCardProps = {
   compact?: boolean;
   livePreview?: boolean;
   previewUrl?: string;
+  comingSoon?: boolean;
 };
 
 export default function MediaCard({
@@ -23,7 +24,10 @@ export default function MediaCard({
   compact = false,
   livePreview = false,
   previewUrl,
+  comingSoon = false,
 }: MediaCardProps) {
+  const canOpen = Boolean(href) && !comingSoon;
+
   return (
     <div className="group relative block w-full">
       <h3
@@ -38,11 +42,17 @@ export default function MediaCard({
           alt={alt}
           imageUrl={imageUrl}
           previewUrl={previewUrl ?? href}
-          livePreview={livePreview}
+          livePreview={livePreview && canOpen}
           compact={compact}
         />
         <div className="absolute inset-0 flex items-center justify-center bg-steel-deep/10 transition-all duration-300 group-hover:bg-steel-deep/55">
-          <Button href={href}>View</Button>
+          {canOpen && href ? (
+            <Button href={href}>View</Button>
+          ) : (
+            <span className="border border-ochre/50 bg-steel-deep/80 px-5 py-2.5 text-sm font-medium uppercase tracking-wider text-ochre-soft">
+              Coming soon
+            </span>
+          )}
         </div>
       </div>
       {description && (

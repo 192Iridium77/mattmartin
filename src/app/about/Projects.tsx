@@ -4,6 +4,14 @@ import SectionHeading, { ViewMoreLink } from "../components/SectionHeading";
 
 const projects = [
   {
+    href: "https://mountbarkercranehire.com.au/",
+    imageUrl: "/images/mount-barker-crane-hire.png",
+    alt: "Mount Barker Crane Hire",
+    title: "Mount Barker Crane Hire",
+    description: "Adelaide Hills crane hire and lead-gen site.",
+    livePreview: false,
+  },
+  {
     href: "https://www.agend.com.au/",
     imageUrl: "/images/agend.png",
     alt: "Agend",

@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Apps | Matt Martin",
-  description: "Apps I've founded and worked with.",
+  description:
+    "Apps and sites I've founded, including Recursive Human Improvement, Veraula, Aether Realms, and Selfpsy.",
 };
 
 export default function AppsPage() {

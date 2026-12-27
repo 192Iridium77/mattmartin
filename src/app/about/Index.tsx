@@ -14,10 +14,10 @@ export default function About() {
       <Hero />
       <ContentBackground>
         <div className="container mt-4 md:mt-8">
-          <Apps limit={2} />
+          <Apps limit={4} />
           <Games limit={2} />
           <BlogHome />
-          <Projects limit={2} />
+          <Projects limit={3} />
           <AboutSection />
           <WorkWithMe />
         </div>

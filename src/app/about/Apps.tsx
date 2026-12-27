@@ -4,6 +4,23 @@ import SectionHeading, { ViewMoreLink } from "../components/SectionHeading";
 
 const apps = [
   {
+    href: "https://recursivehumanimprovement.com/",
+    imageUrl: "/images/recursive-human-improvement.png",
+    alt: "Recursive Human Improvement",
+    title: "Recursive Human Improvement",
+    description: "The machine is not our successor.",
+    livePreview: false,
+  },
+  {
+    imageUrl: "/images/veraula.png",
+    alt: "Veraula",
+    title: "Veraula",
+    description:
+      "True to scale. Floor-plan capture, 3D modeling, and wiring layout.",
+    livePreview: false,
+    comingSoon: true,
+  },
+  {
     href: "https://realms.aethercraft.online/",
     imageUrl: "/images/aethercraft-realms.png",
     alt: "Aether Realms",
@@ -31,7 +48,7 @@ const Apps = ({ limit }: { limit?: number }) => {
       <SectionHeading section="apps" viewMore={showViewMore} />
       <div className={`section-body ${compact ? "media-grid" : "card-stack"}`}>
         {items.map((app) => (
-          <MediaCard key={app.href} {...app} compact={compact} />
+          <MediaCard key={app.title} {...app} compact={compact} />
         ))}
       </div>
       {showViewMore && (
