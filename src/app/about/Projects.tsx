@@ -9,7 +9,7 @@ const projects = [
     alt: "Mount Barker Crane Hire",
     title: "Mount Barker Crane Hire",
     description: "Adelaide Hills crane hire and lead-gen site.",
-    livePreview: true,
+    livePreview: false,
   },
   {
     href: "https://www.agend.com.au/",
