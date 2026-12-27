@@ -4,6 +4,14 @@ import SectionHeading, { ViewMoreLink } from "../components/SectionHeading";
 
 const projects = [
   {
+    href: "https://recursivehumanimprovement.com/",
+    imageUrl: "/images/recursive-human-improvement.png",
+    alt: "Recursive Human Improvement",
+    title: "Recursive Human Improvement",
+    description: "The machine is not our successor.",
+    livePreview: false,
+  },
+  {
     href: "https://mountbarkercranehire.com.au/",
     imageUrl: "/images/mount-barker-crane-hire.png",
     alt: "Mount Barker Crane Hire",

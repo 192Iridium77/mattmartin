@@ -4,14 +4,6 @@ import SectionHeading, { ViewMoreLink } from "../components/SectionHeading";
 
 const apps = [
   {
-    href: "https://recursivehumanimprovement.com/",
-    imageUrl: "/images/recursive-human-improvement.png",
-    alt: "Recursive Human Improvement",
-    title: "Recursive Human Improvement",
-    description: "The machine is not our successor.",
-    livePreview: false,
-  },
-  {
     href: "https://veraula.com.au/",
     imageUrl: "/images/veraula.png",
     alt: "Veraula",

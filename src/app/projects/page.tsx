@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Projects | Matt Martin",
   description:
-    "Explore my software engineering projects with global and local impact.",
+    "Explore my software engineering projects, including Recursive Human Improvement and work with global and local impact.",
 };
 
 export default function ProjectsPage() {
