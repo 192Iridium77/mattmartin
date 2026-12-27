@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { GiBookCover, GiScrollUnfurled } from "react-icons/gi";
+import { GiScrollUnfurled } from "react-icons/gi";
 import { LuAppWindow, LuAward, LuGamepad2 } from "react-icons/lu";
 import { PiBriefcase } from "react-icons/pi";
 
@@ -8,7 +8,6 @@ export type SectionId =
   | "games"
   | "projects"
   | "blog"
-  | "books"
   | "credentials";
 
 export const sections: Record<
@@ -44,12 +43,6 @@ export const sections: Record<
     label: "Blog",
     Icon: GiScrollUnfurled,
   },
-  books: {
-    id: "books",
-    href: "/books",
-    label: "Books",
-    Icon: GiBookCover,
-  },
   credentials: {
     id: "credentials",
     href: "/certifications",
@@ -63,6 +56,5 @@ export const navSections = [
   sections.games,
   sections.projects,
   sections.blog,
-  sections.books,
   sections.credentials,
 ] as const;
