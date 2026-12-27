@@ -1,6 +1,6 @@
 # Portfolio
 
-A Next.js portfolio website showcasing projects, companies, certifications, and recommended books.
+A Next.js portfolio website showcasing projects, companies, and certifications.
 
 ## Getting Started
 
