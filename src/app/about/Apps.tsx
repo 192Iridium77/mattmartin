@@ -18,7 +18,7 @@ const apps = [
     title: "Veraula",
     description:
       "True to scale. Floor-plan capture, 3D modeling, and wiring layout.",
-    livePreview: false,
+    livePreview: true,
   },
   {
     href: "https://realms.aethercraft.online/",
