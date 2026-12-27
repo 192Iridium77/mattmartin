@@ -12,13 +12,13 @@ const apps = [
     livePreview: false,
   },
   {
+    href: "https://veraula.com.au/",
     imageUrl: "/images/veraula.png",
     alt: "Veraula",
     title: "Veraula",
     description:
       "True to scale. Floor-plan capture, 3D modeling, and wiring layout.",
     livePreview: false,
-    comingSoon: true,
   },
   {
     href: "https://realms.aethercraft.online/",
