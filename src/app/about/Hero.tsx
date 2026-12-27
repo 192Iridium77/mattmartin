@@ -42,10 +42,10 @@ export const Hero = () => {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
-              href="/blog/recursive-human-improvement"
+              href="#work"
               className="bg-crimson px-5 py-3 text-sm font-medium uppercase tracking-wider text-parchment transition hover:bg-crimson-bright"
             >
-              Read RHI
+              Reach out
             </Link>
             <Link
               href="#apps"

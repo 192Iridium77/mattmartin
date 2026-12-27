@@ -6,6 +6,7 @@ import Games from "./Games";
 import { AboutSection } from "./AboutSection";
 import ContentBackground from "../components/ContentBackground";
 import BlogHome from "./BlogHome";
+import WorkWithMe from "./WorkWithMe";
 
 export default function About() {
   return (
@@ -18,6 +19,7 @@ export default function About() {
           <BlogHome />
           <Projects limit={2} />
           <AboutSection />
+          <WorkWithMe />
         </div>
       </ContentBackground>
     </>

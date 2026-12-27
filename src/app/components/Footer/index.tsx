@@ -2,13 +2,8 @@ import Link from "next/link";
 import { LuMails } from "react-icons/lu";
 import { PiGithubLogo } from "react-icons/pi";
 import { RiLinkedinLine } from "react-icons/ri";
+import { contractMailto, socialLinks as social } from "../../content/contact";
 import { navSections } from "../../content/sections";
-
-const social = {
-  github: "https://github.com/192Iridium77",
-  linkedin: "https://www.linkedin.com/in/matthew-martin0108/",
-  email: "mailto:matt.martin0108@gmail.com",
-};
 
 export default function Footer() {
   return (
@@ -41,6 +36,12 @@ export default function Footer() {
                 {label}
               </Link>
             ))}
+            <Link
+              href="/#work"
+              className="text-xs uppercase tracking-[0.16em] text-parchment/60 transition hover:text-ochre"
+            >
+              Contact
+            </Link>
           </nav>
 
           <div className="flex items-center gap-4 text-ochre/80">
@@ -60,8 +61,8 @@ export default function Footer() {
             </a>
             <a
               className="transition hover:text-ochre"
-              href={social.email}
-              aria-label="Email"
+              href={contractMailto}
+              aria-label="Email a contract inquiry"
             >
               <LuMails className="h-5 w-5" aria-hidden />
             </a>

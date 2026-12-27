@@ -62,32 +62,47 @@ function Navigation() {
               {label}
             </Link>
           ))}
+          <Link
+            href="/#work"
+            className="bg-crimson px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] text-parchment transition hover:bg-crimson-bright"
+          >
+            Contact
+          </Link>
         </div>
 
-        <button
-          type="button"
-          className="relative flex h-10 w-10 items-center justify-center text-parchment md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span
-            className={`absolute h-0.5 w-5 bg-ochre transition duration-300 ${
-              open ? "translate-y-0 rotate-45" : "-translate-y-1.5"
-            }`}
-          />
-          <span
-            className={`absolute h-0.5 w-5 bg-ochre transition duration-300 ${
-              open ? "opacity-0" : "opacity-100"
-            }`}
-          />
-          <span
-            className={`absolute h-0.5 w-5 bg-ochre transition duration-300 ${
-              open ? "translate-y-0 -rotate-45" : "translate-y-1.5"
-            }`}
-          />
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <Link
+            href="/#work"
+            className="bg-crimson px-3 py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-parchment transition hover:bg-crimson-bright"
+            onClick={() => setOpen(false)}
+          >
+            Contact
+          </Link>
+          <button
+            type="button"
+            className="relative flex h-10 w-10 items-center justify-center text-parchment"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span
+              className={`absolute h-0.5 w-5 bg-ochre transition duration-300 ${
+                open ? "translate-y-0 rotate-45" : "-translate-y-1.5"
+              }`}
+            />
+            <span
+              className={`absolute h-0.5 w-5 bg-ochre transition duration-300 ${
+                open ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <span
+              className={`absolute h-0.5 w-5 bg-ochre transition duration-300 ${
+                open ? "translate-y-0 -rotate-45" : "translate-y-1.5"
+              }`}
+            />
+          </button>
+        </div>
       </div>
 
       <div
@@ -131,6 +146,15 @@ function Navigation() {
                 </li>
               );
             })}
+            <li className="list-none pt-3">
+              <Link
+                href="/#work"
+                className="inline-flex bg-crimson px-4 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-parchment transition hover:bg-crimson-bright"
+                onClick={() => setOpen(false)}
+              >
+                Contact
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

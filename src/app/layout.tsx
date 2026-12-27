@@ -107,6 +107,7 @@ const jsonLd = {
         "https://www.linkedin.com/in/matthew-martin0108/",
       ],
       jobTitle: "Software Engineer",
+      email: "mailto:matt.martin0108@gmail.com",
       description,
     },
   ],
