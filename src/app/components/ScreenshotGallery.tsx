@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useId, useRef } from "react";
+import { createPortal } from "react-dom";
 import { LuChevronLeft, LuChevronRight, LuX } from "react-icons/lu";
 
 export type GalleryImage = {
@@ -72,11 +73,12 @@ export default function ScreenshotGallery({
     };
   }, [hasMultiple, onClose, showNext, showPrevious]);
 
-  if (!image) return null;
+  if (!image || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-steel-deep/85 p-4 backdrop-blur-sm md:p-8"
+      className="fixed inset-0 flex items-center justify-center bg-steel-deep/90 p-4 pt-20 backdrop-blur-sm md:p-8 md:pt-28"
+      style={{ zIndex: 100 }}
       onClick={onClose}
     >
       <div
@@ -112,7 +114,10 @@ export default function ScreenshotGallery({
         </div>
 
         <div className="relative overflow-hidden border border-ochre/30 bg-steel-deep shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-          <div className="relative aspect-[16/10] w-full bg-steel-deep">
+          <div
+            className="relative w-full bg-steel-deep"
+            style={{ aspectRatio: "16 / 10", maxHeight: "min(70dvh, 56rem)" }}
+          >
             <Image
               src={image.src}
               alt={image.alt ?? title}
@@ -151,6 +156,7 @@ export default function ScreenshotGallery({
           </p>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
