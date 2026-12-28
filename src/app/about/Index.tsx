@@ -14,7 +14,7 @@ export default function About() {
       <Hero />
       <ContentBackground>
         <div className="container mt-4 md:mt-8">
-          <Apps limit={4} />
+          <Apps limit={3} />
           <Games limit={2} />
           <BlogHome />
           <Projects limit={3} />
